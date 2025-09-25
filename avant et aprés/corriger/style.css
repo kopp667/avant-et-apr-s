@@ -1,0 +1,129 @@
+/*
+    Mises à jour appliquées (invites utilisées):
+    - Variables CSS de thème (couleurs, rayon, ombre) + mode sombre.
+    - Cartes fluides et grille responsive (#app) avec paliers 640px/1024px.
+    - Typographie fluide, couleurs de prix, espacements.
+    - États d’accessibilité: :focus-visible, :focus-within.
+    - Transitions légères (respecte prefers-reduced-motion).
+    - Variantes de carte: .featured et .disabled.
+*/
+.pricing {
+    width: 100%;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 12px;
+    text-align: left;
+    }
+
+:root {
+    --card-bg: #fff;
+    --text: #111;
+    --muted: #6b7280;
+    --accent: #1e40af;
+    --accent-hover: #1b397f;
+    --success: #16a34a;
+    --radius: 12px;
+    --shadow: 0 6px 16px rgba(0,0,0,.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+    --card-bg: #151517;
+    --text: #eee;
+    --muted: #9ca3af;
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --shadow: 0 8px 20px rgba(0,0,0,.35);
+    }
+}
+
+html { color: var(--text); }
+body { background: none; }
+
+.pricing {
+    background-color: var(--card-bg);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    }
+    
+    .title {
+    font-size: clamp(1.125rem, 1rem + 1vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    }
+    
+    .price {
+    font-size: 18px;
+    color: var(--success);
+    font-weight: 600;
+    }
+    
+    .features {
+    list-style: none;
+    padding-left: 0;
+    }
+    
+    .features li {
+    padding: 4px;
+    border-bottom: 1px solid #eee;
+    }
+    
+    .btn {
+    background: var(--accent);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    }
+    
+    .btn:hover {
+    background: var(--accent-hover);
+    }
+
+@media (prefers-reduced-motion: no-preference){
+    .pricing, .btn { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, outline-color .2s ease; }
+    .pricing:hover { transform: translateY(-2px); }
+}
+
+.pricing:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.pricing + .pricing {
+    margin-top: 20px;
+}
+
+#app {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 16px;
+}
+
+@media (min-width: 640px){
+    #app { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px){
+    #app { grid-template-columns: repeat(3, 1fr); }
+}
+
+.pricing.featured { outline: 2px solid var(--accent); }
+.pricing.disabled { opacity: .6; pointer-events: none; }
+
+@media (max-width: 360px) {
+    .title {
+    font-size: 20px;
+    }
+    .price {
+    font-size: 16px;
+    }
+    .pricing {
+    padding: 10px;
+    }
+    .btn {
+    padding: 10px 16px;
+    }
+}
